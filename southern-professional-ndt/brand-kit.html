@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Southern Professional NDT — Brand Identity Kit</title>
+<style>
+  :root {
+    --navy: #1B2A4A;
+    --slate: #4A5568;
+    --gold: #C9952A;
+    --white: #F8F7F4;
+    --light-slate: #E8ECF0;
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--serif); background: var(--white); color: var(--navy); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { margin: 0; line-height: 1.1; }
+  p { margin: 0; }
+
+  .kit-header { background: var(--navy); padding: 48px 40px 36px; border-bottom: 4px solid var(--gold); }
+  .kit-header__inner, .kit-nav__inner, .kit-main { max-width: 900px; margin: 0 auto; }
+  .eyebrow { font-family: var(--sans); font-size: 11px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+  .kit-header h1 { font-size: clamp(30px, 5vw, 38px); font-weight: 700; color: var(--white); letter-spacing: -0.02em; margin-top: 12px; }
+  .kit-header__sub { margin-top: 10px; font-size: 15px; color: var(--light-slate); font-style: italic; }
+
+  .kit-nav { background: var(--white); border-bottom: 1px solid var(--light-slate); position: sticky; top: 0; z-index: 10; }
+  .kit-nav__inner { display: flex; flex-wrap: wrap; }
+  .tab {
+    background: none; border: none; border-bottom: 3px solid transparent;
+    padding: 16px 24px; font-family: var(--sans); font-size: 13px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--slate); cursor: pointer; transition: color 0.15s, border-color 0.15s;
+  }
+  .tab:hover { color: var(--navy); }
+  .tab[aria-selected="true"] { color: var(--navy); font-weight: 700; border-bottom-color: var(--gold); }
+  .tab:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+  .kit-main { padding: 48px 40px; }
+  .panel[hidden] { display: none; }
+  .section-label { font-family: var(--sans); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--light-slate); }
+
+  .kcard { border: 1px solid var(--light-slate); padding: 24px 28px; margin-bottom: 20px; background: #fff; }
+  .kcard__title { font-weight: 700; font-size: 15px; color: var(--navy); margin-bottom: 14px; }
+  .body { margin: 0; font-size: 14px; line-height: 1.7; color: var(--slate); }
+
+  .pill-row { display: flex; gap: 16px; margin-top: 8px; flex-wrap: wrap; }
+  .pill { background: var(--navy); color: var(--white); padding: 10px 24px; font-size: 14px; letter-spacing: 0.15em; text-transform: uppercase; font-family: var(--sans); }
+
+  .logo-mock { margin-top: 20px; display: flex; align-items: center; gap: 14px; padding: 24px 28px; background: var(--navy); border-left: 4px solid var(--gold); }
+  .logo-mock__circle { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .logo-mock__name { color: var(--white); font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+  .logo-mock__tag { color: var(--gold); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--sans); margin-top: 2px; }
+
+  .swatches { display: flex; flex-direction: column; gap: 16px; }
+  .swatch { display: flex; align-items: stretch; border: 1px solid var(--light-slate); overflow: hidden; }
+  .swatch__chip { width: 100px; min-width: 100px; flex-shrink: 0; }
+  .swatch__body { padding: 20px 24px; flex: 1; }
+  .swatch__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .swatch__name { font-weight: 700; font-size: 16px; color: var(--navy); }
+  .swatch__hex { font-family: monospace; font-size: 13px; color: var(--slate); margin-top: 2px; }
+  .swatch__usage { margin-top: 10px; font-size: 13px; line-height: 1.7; color: var(--slate); }
+  .copy-btn { background: var(--navy); color: var(--white); border: none; padding: 6px 14px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; font-family: var(--sans); transition: background 0.2s; flex-shrink: 0; }
+  .copy-btn.copied { background: var(--gold); color: var(--navy); }
+
+  .voice { border-left: 4px solid var(--gold); padding: 4px 0 4px 24px; margin-bottom: 20px; }
+  .voice__label { font-weight: 700; font-size: 17px; color: var(--navy); margin-bottom: 6px; }
+  .voice__desc { font-size: 14px; line-height: 1.7; color: var(--slate); margin-bottom: 12px; }
+  .voice__example { background: var(--navy); color: var(--white); padding: 12px 18px; font-size: 14px; font-style: italic; display: inline-block; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag { padding: 6px 14px; font-size: 13px; font-family: var(--sans); letter-spacing: 0.05em; }
+  .tag--use { background: var(--light-slate); color: var(--navy); }
+  .tag--avoid { background: #FEF2F2; color: #991B1B; text-decoration: line-through; }
+
+  .pages { display: flex; flex-direction: column; gap: 16px; }
+  .pagecard { border: 1px solid var(--light-slate); overflow: hidden; }
+  .pagecard__head { background: var(--navy); padding: 14px 24px; display: flex; align-items: center; gap: 14px; }
+  .pagecard__num { width: 28px; height: 28px; background: var(--gold); color: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; font-family: var(--sans); flex-shrink: 0; }
+  .pagecard__name { color: var(--white); font-weight: 700; font-size: 16px; }
+  .pagecard__body { padding: 18px 24px; }
+  .pagecard__body .body { margin-bottom: 14px; }
+
+  .kit-footer { background: var(--navy); padding: 24px 40px; margin-top: 40px; border-top: 4px solid var(--gold); text-align: center; }
+  .kit-footer div { font-family: var(--sans); font-size: 11px; letter-spacing: 0.15em; color: var(--slate); text-transform: uppercase; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (max-width: 640px) {
+    .kit-header, .kit-nav__inner, .kit-main, .kit-footer { padding-left: 24px; padding-right: 24px; }
+    .tab { padding: 14px 16px; }
+    .swatch { flex-direction: column; }
+    .swatch__chip { width: 100%; height: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="kit-header">
+  <div class="kit-header__inner">
+    <div class="eyebrow">Brand Identity Kit — Confidential</div>
+    <h1>Southern Professional NDT</h1>
+    <div class="kit-header__sub">Non-Destructive Testing Sales &amp; Connections</div>
+  </div>
+</header>
+
+<nav class="kit-nav" aria-label="Brand kit sections">
+  <div class="kit-nav__inner" role="tablist">
+    <button class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+    <button class="tab" role="tab" id="tab-colors" aria-controls="panel-colors" aria-selected="false">Colors</button>
+    <button class="tab" role="tab" id="tab-voice" aria-controls="panel-voice" aria-selected="false">Voice</button>
+    <button class="tab" role="tab" id="tab-structure" aria-controls="panel-structure" aria-selected="false">Site Structure</button>
+  </div>
+</nav>
+
+<main class="kit-main">
+
+  <!-- OVERVIEW -->
+  <section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+    <div class="section-label">Brand Foundation</div>
+
+    <div class="kcard">
+      <div class="kcard__title">Positioning Statement</div>
+      <p class="body">Southern Professional NDT connects industrial clients across the Southeast with the right non-destructive testing resources, fast. No overhead, no learning curve — just the right solution delivered by someone who knows the space.</p>
+    </div>
+
+    <div class="kcard">
+      <div class="kcard__title">Mission Statement</div>
+      <p class="body">To simplify the path between industrial facilities and the testing expertise they need, so projects move forward with confidence.</p>
+    </div>
+
+    <div class="kcard">
+      <div class="kcard__title">Brand in Three Words</div>
+      <div class="pill-row">
+        <div class="pill">Reliable</div>
+        <div class="pill">Connected</div>
+        <div class="pill">Professional</div>
+      </div>
+    </div>
+
+    <div class="kcard">
+      <div class="kcard__title">Logo Direction</div>
+      <p class="body">A clean wordmark with a thin pulse or waveform mark referencing ultrasonic or radiographic testing. Should work at small scale (email signatures, card) and large scale (site header, vehicle wrap). The mark should feel precise, not decorative.</p>
+      <div class="logo-mock">
+        <div class="logo-mock__circle">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+            <path d="M1 6 L4 2 L6 8 L9 1 L11 10 L13 4 L15 7 L17 6" stroke="#C9952A" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="logo-mock__name">Southern Professional NDT</div>
+          <div class="logo-mock__tag">Non-Destructive Testing</div>
+        </div>
+      </div>
+      <p class="body" style="margin-top:12px; font-size:12px; color:var(--slate);">Concept mockup only. Final logo to be designed separately.</p>
+    </div>
+  </section>
+
+  <!-- COLORS -->
+  <section class="panel" id="panel-colors" role="tabpanel" aria-labelledby="tab-colors" tabindex="0" hidden>
+    <div class="section-label">Color Palette</div>
+    <div class="swatches" id="swatches"></div>
+    <div class="kcard" style="margin-top:32px;">
+      <div class="kcard__title">Usage Notes</div>
+      <p class="body">Gold should be used sparingly as a true accent, not a primary color. The more restrained its use, the more impact it carries. Navy should dominate. White provides breathing room. Slate handles supporting text.</p>
+    </div>
+  </section>
+
+  <!-- VOICE -->
+  <section class="panel" id="panel-voice" role="tabpanel" aria-labelledby="tab-voice" tabindex="0" hidden>
+    <div class="section-label">Voice &amp; Tone</div>
+    <div id="voice-list"></div>
+
+    <div class="kcard" style="margin-top:32px;">
+      <div class="kcard__title">Words to Use</div>
+      <div class="tags" id="use-tags"></div>
+    </div>
+    <div class="kcard">
+      <div class="kcard__title">Words to Avoid</div>
+      <div class="tags" id="avoid-tags"></div>
+    </div>
+  </section>
+
+  <!-- SITE STRUCTURE -->
+  <section class="panel" id="panel-structure" role="tabpanel" aria-labelledby="tab-structure" tabindex="0" hidden>
+    <div class="section-label">Site Architecture</div>
+    <div class="pages" id="pages"></div>
+    <div class="kcard" style="margin-top:32px;">
+      <div class="kcard__title">AI4RVI Note</div>
+      <p class="body">AI4RVI builds next-generation AI-powered remote visual inspection camera systems for industrial pipes and boilers. They sell, rent, and provide on-site technicians. Southern Professional NDT could serve as a regional sales channel for their technology, connecting AI4RVI to NDT companies in the Southeast that need this equipment. If that relationship develops, a Partners page section or a dedicated landing page for their product line would be a natural addition.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="kit-footer">
+  <div>Southern Professional NDT — Brand Identity Kit — Draft v1</div>
+</footer>
+
+<script>
+  var colorSwatches = [
+    { name: "Deep Navy", hex: "#1B2A4A", usage: "Primary brand color. Headers, nav, footers, hero backgrounds." },
+    { name: "Slate Gray", hex: "#4A5568", usage: "Body text, secondary UI elements, dividers." },
+    { name: "Burnt Gold", hex: "#C9952A", usage: "Accent only. CTAs, highlights, hover states, logo mark." },
+    { name: "Warm White", hex: "#F8F7F4", usage: "Page backgrounds, card surfaces, open space." },
+    { name: "Light Slate", hex: "#E8ECF0", usage: "Borders, subtle section breaks, inactive states." }
+  ];
+  var voicePrinciples = [
+    { label: "Plain-Spoken", description: "Say what you mean. No filler, no fluff. Clients in this space respect directness over polish.", example: "We connect you with the right NDT resources. Fast." },
+    { label: "Confident", description: "Never hedge. The brand knows what it does and who it serves.", example: "Southern Professional NDT handles the sourcing so your project doesn't stall." },
+    { label: "Regional but Professional", description: "Southern warmth without being casual. Relationship-first, but serious about the work.", example: "We know this region and the companies in it. That matters when timing is tight." }
+  ];
+  var wordsUse = ["Reliable", "Regional", "Connected", "Efficient", "Trusted", "Straightforward", "Experienced", "Responsive"];
+  var wordsAvoid = ["Synergy", "Cutting-edge", "Disruptive", "Solutions", "World-class", "Best-in-class", "Seamless", "Leverage"];
+  var sitePages = [
+    { page: "Home", purpose: "Lead with credibility. Hero statement, one-line positioning, partner logos, and a single CTA.", sections: ["Hero + Tagline", "What We Do (3-column)", "Partners Strip", "CTA Block"] },
+    { page: "About", purpose: "Build trust. Who he is, regional expertise, and the value of the middleman model.", sections: ["Founder Story", "Why Southern Professional NDT", "Values (3 pillars)"] },
+    { page: "Services", purpose: "Clarify the offering without overcomplicating it. What he connects clients to.", sections: ["What We Provide", "How It Works (3 steps)", "Industries Served"] },
+    { page: "Partners", purpose: "Legitimize through association. Marietta NDT anchor + room to grow.", sections: ["Partner Profiles", "Partnership Inquiry CTA"] },
+    { page: "Contact", purpose: "Make it easy. Clean form, direct email, phone.", sections: ["Contact Form", "Direct Contact Info"] }
+  ];
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // Swatches
+  var sw = document.getElementById("swatches");
+  colorSwatches.forEach(function (s) {
+    var el = document.createElement("div");
+    el.className = "swatch";
+    el.innerHTML =
+      '<div class="swatch__chip" style="background:' + s.hex + '"></div>' +
+      '<div class="swatch__body">' +
+        '<div class="swatch__top">' +
+          '<div><div class="swatch__name">' + esc(s.name) + '</div>' +
+          '<div class="swatch__hex">' + s.hex + '</div></div>' +
+          '<button class="copy-btn" type="button" data-hex="' + s.hex + '">Copy</button>' +
+        '</div>' +
+        '<div class="swatch__usage">' + esc(s.usage) + '</div>' +
+      '</div>';
+    sw.appendChild(el);
+  });
+  sw.addEventListener("click", function (e) {
+    var btn = e.target.closest(".copy-btn");
+    if (!btn) return;
+    var hex = btn.getAttribute("data-hex");
+    var done = function () { btn.textContent = "Copied"; btn.classList.add("copied"); setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(hex).then(done, done); } else { done(); }
+  });
+
+  // Voice
+  var vl = document.getElementById("voice-list");
+  voicePrinciples.forEach(function (p) {
+    var el = document.createElement("div");
+    el.className = "voice";
+    el.innerHTML =
+      '<div class="voice__label">' + esc(p.label) + '</div>' +
+      '<div class="voice__desc">' + esc(p.description) + '</div>' +
+      '<div class="voice__example">"' + esc(p.example) + '"</div>';
+    vl.appendChild(el);
+  });
+  var ut = document.getElementById("use-tags");
+  wordsUse.forEach(function (w) { var s = document.createElement("span"); s.className = "tag tag--use"; s.textContent = w; ut.appendChild(s); });
+  var at = document.getElementById("avoid-tags");
+  wordsAvoid.forEach(function (w) { var s = document.createElement("span"); s.className = "tag tag--avoid"; s.textContent = w; at.appendChild(s); });
+
+  // Pages
+  var pg = document.getElementById("pages");
+  sitePages.forEach(function (p, i) {
+    var num = String(i + 1).padStart(2, "0");
+    var chips = p.sections.map(function (s) { return '<span class="tag tag--use">' + esc(s) + '</span>'; }).join("");
+    var el = document.createElement("div");
+    el.className = "pagecard";
+    el.innerHTML =
+      '<div class="pagecard__head"><div class="pagecard__num">' + num + '</div>' +
+      '<div class="pagecard__name">' + esc(p.page) + '</div></div>' +
+      '<div class="pagecard__body"><p class="body">' + esc(p.purpose) + '</p>' +
+      '<div class="tags">' + chips + '</div></div>';
+    pg.appendChild(el);
+  });
+
+  // Tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var sel = t === tab;
+      t.setAttribute("aria-selected", sel ? "true" : "false");
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !sel;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { select(t); });
+    t.addEventListener("keydown", function (e) {
+      var idx = null;
+      if (e.key === "ArrowRight") idx = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") idx = (i - 1 + tabs.length) % tabs.length;
+      if (idx !== null) { e.preventDefault(); tabs[idx].focus(); select(tabs[idx]); }
+    });
+  });
+</script>
+
+</body>
+</html>
